@@ -20,7 +20,8 @@ Développé avec Tauri v2 pour une performance native et une empreinte mémoire 
 ## Statut
 En cours (2025-11) - Durée: En cours
 
-
+## Contributeurs
+- Walson Argan René (https://github.com/Walson-A)
 
 ## GitHub
 https://github.com/Walson-A/Passer

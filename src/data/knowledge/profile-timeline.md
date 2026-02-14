@@ -35,3 +35,15 @@
 - **Lieu**: Non spécifié
 - **Description**: Utilitaire de synchronisation presse-papiers et fichiers entre Windows et iOS.
 - **Tags**: Rust, Tauri, React, iOS Shortcuts
+
+
+## 2025 - SYNK (project)
+- **Lieu**: Non spécifié
+- **Description**: Plateforme bilatérale pour artistes et studios avec planning SaaS et paiements intégrés.
+- **Tags**: React Native, SaaS, Stripe Connect, Supabase, Node.js, Docker
+
+
+## 2026 - SYNK Website (project)
+- **Lieu**: Non spécifié
+- **Description**: Développement d'une vitrine premium et d'un outil de gestion opérationnelle (CRM, Prospecting, Onboarding) pour l'écosystème SYNK.
+- **Tags**: Next.js, Tailwind 4, SaaS, CRM

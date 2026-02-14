@@ -146,7 +146,7 @@ HISTORIQUE DE CONVERSATION :
                         "X-Title": "Walson Portfolio",
                     },
                     body: JSON.stringify({
-                        "model": process.env.OPENROUTER_MODEL || "xiaomi/mimo-v2-flash:free",
+                        "model": process.env.OPENROUTER_MODEL || "openrouter/free",
                         "messages": openRouterMessages,
                         "temperature": 0.7,
                         "max_tokens": 500
