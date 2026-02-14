@@ -72,4 +72,22 @@ export const timelineEvents: TimelineEvent[] = [
         slug: "passer",
         tags: ["Rust", "Tauri", "React", "iOS Shortcuts"],
     },
+    {
+        year: 2025,
+        type: "project",
+        label: "SYNK",
+        subtitle: "Plateforme réservation studio.",
+        description: "Plateforme bilatérale pour artistes et studios avec planning SaaS et paiements intégrés.",
+        slug: "synk",
+        tags: ["React Native", "SaaS", "Stripe Connect", "Supabase", "Node.js", "Docker"],
+    },
+    {
+        year: 2026,
+        type: "project",
+        label: "SYNK Website",
+        subtitle: "Landing Page & CRM SaaS",
+        description: "Développement d'une vitrine premium et d'un outil de gestion opérationnelle (CRM, Prospecting, Onboarding) pour l'écosystème SYNK.",
+        slug: "synk-web",
+        tags: ["Next.js", "Tailwind 4", "SaaS", "CRM"]
+    },
 ]

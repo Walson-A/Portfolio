@@ -6,6 +6,8 @@ import Link from "next/link"
 import { Project } from "@/data/projects"
 import Image from "next/image"
 
+import ReactMarkdown from "react-markdown"
+
 interface ProjectHeaderProps {
     project: Project
 }
@@ -44,9 +46,11 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
                         {project.title}
                     </h1>
 
-                    <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                        {project.shortDescription}
-                    </p>
+                    <div className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed prose-p:leading-relaxed prose prose-invert max-w-none">
+                        <ReactMarkdown>
+                            {project.shortDescription}
+                        </ReactMarkdown>
+                    </div>
                 </motion.div>
 
                 {/* Action Buttons */}
@@ -70,8 +74,8 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
                         </a>
                     )}
 
-                    {/* Live Site Button - Only for StickHunt and Portfolio */}
-                    {(project.slug === "stickhunt" || project.slug === "portfolio") && (
+                    {/* Live Site Button - For any project with a link */}
+                    {project.link && (
                         <Link
                             href={project.slug === "portfolio" ? "/" : (project.link || "#")}
                             target={project.slug === "portfolio" ? "_self" : "_blank"}

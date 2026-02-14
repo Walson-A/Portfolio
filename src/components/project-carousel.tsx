@@ -1,17 +1,20 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { cn } from "@/lib/utils"
 import useEmblaCarousel from "embla-carousel-react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { cn } from "@/lib/utils"
 import Image from "next/image"
+import { useCallback, useEffect, useState } from "react"
 
 interface ProjectCarouselProps {
     images: string[]
     video?: string
+    preload?: boolean
+    carouselScale?: number
+    carouselAspectRatio?: string
 }
 
-export function ProjectCarousel({ images, video }: ProjectCarouselProps) {
+export function ProjectCarousel({ images, video, preload, carouselScale = 1, carouselAspectRatio = "aspect-video" }: ProjectCarouselProps) {
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
     const [selectedIndex, setSelectedIndex] = useState(0)
     const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
@@ -37,8 +40,8 @@ export function ProjectCarousel({ images, video }: ProjectCarouselProps) {
 
     return (
         <div className="relative group">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#111111] shadow-2xl" ref={emblaRef}>
-                <div className="flex">
+            <div className={cn("overflow-hidden rounded-2xl border border-white/10 bg-[#111111] shadow-2xl", carouselAspectRatio)} ref={emblaRef}>
+                <div className="flex h-full">
                     {slides.map((slide, index) => {
                         const isVideoSlide = isVideo(slide)
 
@@ -50,7 +53,7 @@ export function ProjectCarousel({ images, video }: ProjectCarouselProps) {
                         }
 
                         return (
-                            <div className="flex-[0_0_100%] min-w-0 relative aspect-video" key={index}>
+                            <div className="flex-[0_0_100%] min-w-0 relative h-full" key={index}>
                                 {isVideoSlide && youtubeId ? (
                                     <div className="w-full h-full bg-black">
                                         <iframe
@@ -72,17 +75,17 @@ export function ProjectCarousel({ images, video }: ProjectCarouselProps) {
                                             alt=""
                                             fill
                                             className="object-cover blur-2xl opacity-30 scale-110"
-                                            priority={index === 0}
+                                            priority={preload || index === 0}
                                         />
                                         {/* Main Image */}
-                                        <div className="relative w-full h-full">
+                                        <div className="relative w-full h-full transition-transform duration-500 ease-out" style={{ transform: `scale(${carouselScale})` }}>
                                             <Image
                                                 src={slide}
                                                 alt={`Slide ${index + 1}`}
                                                 fill
                                                 className="object-contain"
                                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                                                priority={index === 0}
+                                                priority={preload || index === 0}
                                             />
                                         </div>
                                     </div>

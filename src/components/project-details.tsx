@@ -1,7 +1,6 @@
-"use client"
-
 import { Project } from "@/data/projects"
 import { Calendar, Clock, Users, Code2, CheckCircle2, AlertCircle, PauseCircle } from "lucide-react"
+import ReactMarkdown from "react-markdown"
 
 interface ProjectDetailsProps {
     project: Project
@@ -26,9 +25,11 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
                         <span className="w-8 h-1 bg-[#4FD1C5] rounded-full" />
                         À propos du projet
                     </h2>
-                    <p className="text-gray-300 leading-relaxed text-lg whitespace-pre-line">
-                        {project.longDescription}
-                    </p>
+                    <div className="text-gray-300 leading-relaxed text-lg whitespace-pre-line prose prose-invert max-w-none">
+                        <ReactMarkdown>
+                            {project.longDescription}
+                        </ReactMarkdown>
+                    </div>
                 </section>
 
                 {project.technicalDetails && (
@@ -37,9 +38,11 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
                             <Code2 className="text-[#4FD1C5]" />
                             Détails Techniques
                         </h2>
-                        <p className="text-gray-400 leading-relaxed">
-                            {project.technicalDetails}
-                        </p>
+                        <div className="text-gray-400 leading-relaxed prose prose-invert max-w-none">
+                            <ReactMarkdown>
+                                {project.technicalDetails}
+                            </ReactMarkdown>
+                        </div>
                     </section>
                 )}
             </div>

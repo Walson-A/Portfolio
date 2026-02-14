@@ -15,9 +15,31 @@ export interface Project {
     contributors?: { name: string; github: string }[]
     technicalDetails?: string
     featured?: boolean
+    carouselScale?: number
+    carouselAspectRatio?: string
 }
 
 export const projects: Project[] = [
+    {
+        slug: "synk",
+        title: "SYNK",
+        shortDescription: "Écosystème Fullstack : Application mobile & Infrastructure SaaS pour studios.",
+        longDescription: "SYNK est une plateforme bilatérale connectant artistes et studios de musique. L'écosystème intègre une application mobile 'Dual-Experience' (Artiste/Studio) et un backend robuste automatisé. Le mode studio fonctionne comme un véritable outil SaaS pour piloter le planning, les revenus et les réservations en temps réel. L'infrastructure assure une gestion fluide des paiements et une automatisation complète des tâches administratives via un moteur de cron dédié.",
+        role: "Lead Fullstack Developer",
+        stack: ["React Native", "Expo", "Node.js", "Express", "TypeScript", "Supabase", "Stripe Connect", "Docker", "node-cron", "Resend", "Google Maps SDK"],
+        images: ["/images/synk-1.png", "/images/synk-2.svg", "/images/synk-3.svg", "/images/synk-4.svg", "/images/synk-5.svg", "/images/synk-6.svg", "/images/synk-7.svg"],
+        github: "https://github.com/Walson-A",
+        link: "https://synk-app.com",
+        date: "2025-12",
+        duration: "3 mois",
+        status: "Terminé",
+        featured: true,
+        carouselScale: 1.4,
+        contributors: [
+            { name: "Walson Argan René", github: "https://github.com/Walson-A" },
+        ],
+        technicalDetails: "1. **Architecture Dual-App** : Gestion des interfaces Artiste et Studio via des groupes de routes Expo au sein d'un seul binaire.\n2. **Moteur d'Automatisation (Cron)** : Système backend gérant le nettoyage des réservations fantômes, la libération des slots expirés et l'envoi de rappels push prédictifs.\n3. **Fintech & Stripe Connect** : Onboarding financier intégré et gestion des flux de reversements automatisés avec vérification de signature via webhooks.\n4. **Moteur de Recherche Maps** : Carte interactive haute performance avec clustering pour une navigation fluide sur des centaines de marqueurs.\n5. **Infrastructure Docker** : Déploiement containerisé sur VPS personnel avec pipeline multi-stage pour une performance optimale.",
+    },
     {
         slug: "atlas",
         title: "Atlas",
@@ -31,6 +53,9 @@ export const projects: Project[] = [
         duration: "Projet long terme",
         status: "En cours",
         featured: true,
+        contributors: [
+            { name: "Walson Argan René", github: "https://github.com/Walson-A" },
+        ],
         technicalDetails: "Le défi majeur a été de concevoir un pipeline audio temps réel à faible latence capable de gérer simultanément le hotword, le VAD, la transcription et l'interruption (barge-in), le tout en local. L'architecture est strictement découplée permettant une maintenance et une évolution indépendantes de chaque module.",
     },
     {
@@ -46,7 +71,29 @@ export const projects: Project[] = [
         duration: "En cours",
         status: "En cours",
         featured: true,
+        contributors: [
+            { name: "Walson Argan René", github: "https://github.com/Walson-A" },
+        ],
         technicalDetails: "Développé avec Tauri v2 pour une performance native et une empreinte mémoire minime. Le backend en Rust gère les interactions système bas niveau et le serveur WebDAV (Axum), tandis que le frontend en React offre une interface 'Glassmorphism' moderne. L'intégration iOS repose sur des Raccourcis personnalisés communiquant via une API REST locale.",
+    },
+    {
+        slug: "synk-web",
+        title: "SYNK Website",
+        shortDescription: "Landing page premium et interface d'administration SaaS pour l'écosystème SYNK.",
+        longDescription: "Plateforme web complète assurant la présence digitale de SYNK et la gestion opérationnelle de l'écosystème. Elle combine une landing page orientée conversion avec un CRM administratif puissant permettant le pilotage des studios, le suivi commercial (prospecting) et la modération des contenus. Le système intègre un wizard d'onboarding studio complexe orchestrant les vérifications de conformité et l'enrôlement Stripe Connect.",
+        role: "Lead Fullstack Developer",
+        stack: ["Next.js 15", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Stripe Connect", "Next-Intl"],
+        images: ["/images/synkweb-1.png", "/images/synkweb-2.png", "/images/synkweb-3.png", "/images/synkweb-4.png", "/images/synkweb-5.png"],
+        github: "https://github.com/Walson-A",
+        link: "https://synk-app.com",
+        date: "2026-02",
+        duration: "1 mois",
+        status: "Terminé",
+        featured: true,
+        contributors: [
+            { name: "Walson Argan René", github: "https://github.com/Walson-A" },
+        ],
+        technicalDetails: "Architecture Next.js 'App Router' utilisant les serveurs components pour l'optimisation SEO de la landing page et le mode 'Client Side' pour l'interactivité du CRM. Le module de prospection inclut un système de gestion de pipeline commercial avec relances automatisées. L'onboarding studio gère la compression d'images côté client (WebP) et une intégration profonde avec l'API Stripe pour la gestion des comptes Treasury et Connect."
     },
     {
         slug: "stickhunt",

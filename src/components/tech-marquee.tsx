@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 
 const technologies = [
-    "Python", "C", "C#", "Unity", "React", "Next.js", "TypeScript", "Git",
+    "Python", "C", "C#", "Unity", "React", "Next.js", "TypeScript", "Git", "Docker", "Expo", "Node"
 ]
 
 export function TechMarquee() {

@@ -1,10 +1,10 @@
-import { projects } from "@/data/projects"
 import { Navbar } from "@/components/navbar"
-import { ProjectHeader } from "@/components/project-header"
 import { ProjectCarousel } from "@/components/project-carousel"
 import { ProjectDetails } from "@/components/project-details"
-import { notFound } from "next/navigation"
+import { ProjectHeader } from "@/components/project-header"
+import { projects } from "@/data/projects"
 import Link from "next/link"
+import { notFound } from "next/navigation"
 
 interface ProjectPageProps {
     params: Promise<{
@@ -41,7 +41,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <div className="max-w-7xl mx-auto px-6 md:px-10 py-20 space-y-20">
                     {/* Media Carousel */}
                     <section>
-                        <ProjectCarousel images={project.images} video={project.video} />
+                        <ProjectCarousel
+                            images={project.images}
+                            video={project.video}
+                            preload={project.slug === "synk"}
+                            carouselScale={project.carouselScale}
+                            carouselAspectRatio={project.carouselAspectRatio}
+                        />
                     </section>
 
                     {/* Details & Info */}
