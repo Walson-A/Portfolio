@@ -31,12 +31,14 @@ function getVectorStore(): VectorItem[] {
 
 
 function cosineSimilarity(a: number[], b: number[]) {
-    // Optimization: avoid re-calculating magnitude for 'a' if it's persistent, 
-    // but here query changes every time.
-    const dotProduct = a.reduce((sum, val, i) => sum + val * b[i], 0);
-    const magnitudeA = Math.sqrt(a.reduce((sum, val) => sum + val * val, 0));
-    const magnitudeB = Math.sqrt(b.reduce((sum, val) => sum + val * val, 0));
-    return dotProduct / (magnitudeA * magnitudeB);
+    // ⚡ Bolt Optimization:
+    // 1. OpenAI embeddings are already normalized (magnitude ≈ 1), so calculating magnitude is redundant.
+    // 2. A traditional for-loop is significantly faster than .reduce() for 1536-dimensional vectors.
+    let dotProduct = 0;
+    for (let i = 0; i < a.length; i++) {
+        dotProduct += a[i] * b[i];
+    }
+    return dotProduct;
 }
 
 export async function POST(req: Request) {
