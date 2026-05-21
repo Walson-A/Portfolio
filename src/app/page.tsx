@@ -71,7 +71,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
-            className="text-5xl md:text-7xl font-black tracking-widest mb-8 text-white"
+            className="text-4xl sm:text-5xl md:text-6xl font-black tracking-widest mb-8 text-white"
             style={{
               textShadow: "0 0 30px rgba(79, 209, 197, 0.5), 0 0 60px rgba(79, 209, 197, 0.3)",
               WebkitTextStroke: "1px rgba(79, 209, 197, 0.1)"
@@ -85,10 +85,10 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="inline-block px-8 py-4 rounded-2xl border border-[#4FD1C5]/30 bg-[#0D0D0D]/60 backdrop-blur-xl mb-8"
+            className="inline-block px-6 py-3 md:px-8 md:py-4 rounded-2xl border border-[#4FD1C5]/30 bg-[#0D0D0D]/60 backdrop-blur-xl mb-8"
             style={{ boxShadow: "0 0 20px rgba(79, 209, 197, 0.1)" }}
           >
-            <span className="text-xl md:text-2xl font-bold text-[#4FD1C5] tracking-wide">
+            <span className="text-lg md:text-xl lg:text-2xl font-bold text-[#4FD1C5] tracking-wide">
               Étudiant ingénieur à l&apos;EPITA
             </span>
           </motion.div>
@@ -98,7 +98,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-4 leading-relaxed"
+            className="text-base md:text-lg lg:text-xl text-gray-300 max-w-3xl mx-auto mb-4 leading-relaxed"
           >
             Passionné par le développement et la création numérique.
             <br className="hidden md:block" />
@@ -109,7 +109,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="text-base md:text-lg text-gray-400 max-w-2xl mx-auto mb-10"
+            className="text-sm md:text-base lg:text-lg text-gray-400 max-w-2xl mx-auto mb-10"
           >
             Je cherche à renforcer mes compétences en développement au sein d&apos;une entreprise,
             afin de gagner en expérience concrète et de participer à des projets réels.
@@ -124,14 +124,14 @@ export default function Home() {
           >
             <a href="#projects">
               <Button
-                className="bg-[#4FD1C5] text-[#0D0D0D] font-bold hover:bg-[#3CBFAF] px-8 py-6 text-lg transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(79,209,197,0.5)]"
+                className="bg-[#4FD1C5] text-[#0D0D0D] font-bold hover:bg-[#3CBFAF] px-6 py-4 md:px-8 md:py-6 text-base md:text-lg transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(79,209,197,0.5)]"
               >
                 Voir les projets
               </Button>
             </a>
             <Button
               onClick={() => setIsContactOpen(true)}
-              className="bg-[#141414] text-[#E8E8E8] border-2 border-[#4FD1C5]/30 hover:bg-[#1A1A1A] hover:border-[#4FD1C5]/50 px-8 py-6 text-lg font-bold transition-all hover:scale-105"
+              className="bg-[#141414] text-[#E8E8E8] border-2 border-[#4FD1C5]/30 hover:bg-[#1A1A1A] hover:border-[#4FD1C5]/50 px-6 py-4 md:px-8 md:py-6 text-base md:text-lg font-bold transition-all hover:scale-105"
             >
               Me contacter
             </Button>
@@ -179,7 +179,7 @@ export default function Home() {
 
       <section id="timeline" className="px-6 md:px-10 py-20 pt-32">
         <h2
-          className="text-4xl md:text-5xl font-black tracking-widest mb-16 text-center text-white"
+          className="text-3xl md:text-4xl lg:text-5xl font-black tracking-widest mb-16 text-center text-white"
           style={{
             textShadow: "0 0 30px rgba(79, 209, 197, 0.5), 0 0 60px rgba(79, 209, 197, 0.3)",
             WebkitTextStroke: "1px rgba(79, 209, 197, 0.1)"
@@ -193,7 +193,7 @@ export default function Home() {
       {/* Projets */}
       <section id="projects" className="px-10 py-20 text-center">
         <h2
-          className="text-4xl md:text-5xl font-black tracking-widest mb-16 text-white"
+          className="text-3xl md:text-4xl lg:text-5xl font-black tracking-widest mb-16 text-white"
           style={{
             textShadow: "0 0 30px rgba(79, 209, 197, 0.5), 0 0 60px rgba(79, 209, 197, 0.3)",
             WebkitTextStroke: "1px rgba(79, 209, 197, 0.1)"
@@ -218,7 +218,7 @@ export default function Home() {
       {/* Contact */}
       <section id="contact" className="px-10 py-20 text-center">
         <h2
-          className="text-4xl md:text-5xl font-black tracking-widest mb-8 text-white"
+          className="text-3xl md:text-4xl lg:text-5xl font-black tracking-widest mb-8 text-white"
           style={{
             textShadow: "0 0 30px rgba(79, 209, 197, 0.5), 0 0 60px rgba(79, 209, 197, 0.3)",
             WebkitTextStroke: "1px rgba(79, 209, 197, 0.1)"
