@@ -3,6 +3,15 @@ import { Resend } from 'resend';
 import { z } from 'zod';
 import { rateLimit } from '@/lib/rate-limit';
 
+function escapeHtml(unsafe: string): string {
+    return unsafe
+         .replace(/&/g, "&amp;")
+         .replace(/</g, "&lt;")
+         .replace(/>/g, "&gt;")
+         .replace(/"/g, "&quot;")
+         .replace(/'/g, "&#039;");
+}
+
 const contactSchema = z.object({
     name: z.string().min(2, "Le nom doit faire au moins 2 caractères").max(50),
     email: z.string().email("Format d'email invalide"),
@@ -74,17 +83,17 @@ export async function POST(req: Request) {
         </div>
         <div class="content">
             <div class="info-row">
-                <span class="label">👤 Nom:</span> ${name}
+                <span class="label">👤 Nom:</span> ${escapeHtml(name)}
             </div>
             <div class="info-row">
-                <span class="label">📧 Email:</span> <a href="mailto:${email}">${email}</a>
+                <span class="label">📧 Email:</span> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>
             </div>
             <div class="info-row">
-                <span class="label">📝 Sujet:</span> ${subject}
+                <span class="label">📝 Sujet:</span> ${escapeHtml(subject)}
             </div>
             <div class="message-box">
                 <p style="margin: 0 0 10px 0;"><strong>Message:</strong></p>
-                <p style="margin: 0; white-space: pre-wrap;">${message}</p>
+                <p style="margin: 0; white-space: pre-wrap;">${escapeHtml(message)}</p>
             </div>
         </div>
     </div>
