@@ -135,6 +135,8 @@ export function AtlasChat() {
                             whileTap={{ scale: 0.95 }}
                             onClick={() => setIsOpen(true)}
                             className="relative group"
+                            aria-label="Ouvrir le chat avec AtlasBot"
+                            aria-expanded={isOpen}
                         >
                             {/* Gradient border effect */}
                             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#4FD1C5] via-[#3CBFAF] to-[#4FD1C5] p-[2px]">
@@ -222,6 +224,7 @@ export function AtlasChat() {
                                         whileTap={{ scale: 0.9 }}
                                         onClick={() => setIsOpen(false)}
                                         className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200"
+                                        aria-label="Fermer le chat"
                                     >
                                         <X size={20} />
                                     </motion.button>
@@ -343,6 +346,7 @@ export function AtlasChat() {
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
                                         className="relative group"
+                                        aria-label="Envoyer le message"
                                     >
                                         <div className="absolute inset-0 bg-gradient-to-br from-[#4FD1C5] to-[#3CBFAF] rounded-2xl blur-md opacity-50 group-hover:opacity-75 transition-opacity" />
                                         <div className={cn(
