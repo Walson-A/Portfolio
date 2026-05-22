@@ -70,11 +70,13 @@ export function ProjectCarousel({ images, video, preload, carouselScale = 1, car
                                 ) : (
                                     <div className="relative w-full h-full overflow-hidden flex items-center justify-center bg-[#0d0d0d]">
                                         {/* Blurred Background */}
+                                        {/* ⚡ Bolt Optimization: Mirror 'sizes' prop from main image to generate identical Next.js URLs, allowing browser to deduplicate network requests. */}
                                         <Image
                                             src={slide}
                                             alt=""
                                             fill
                                             className="object-cover blur-2xl opacity-30 scale-110"
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
                                             priority={preload || index === 0}
                                         />
                                         {/* Main Image */}
