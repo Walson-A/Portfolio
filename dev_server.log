@@ -1,0 +1,30 @@
+
+> portfolio@0.1.0 dev /app
+> next dev --turbopack
+
+   ▲ Next.js 15.5.18 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.2:3000
+
+ ✓ Starting...
+ ✓ Ready in 1607ms
+ ○ Compiling / ...
+ ✓ Compiled / in 10.2s
+ GET / 200 in 11751ms
+ ○ Compiling /_not-found/page ...
+ ✓ Compiled /_not-found/page in 1648ms
+ GET /images/synk-1.png 404 in 2563ms
+ GET /images/synk-1.png 404 in 2591ms
+ ⨯ The requested resource isn't a valid image for /images/synk-1.png received null
+ ⨯ The requested resource isn't a valid image for /images/synk-1.png received null
+ ○ Compiling /projects ...
+ ✓ Compiled /projects in 850ms
+ GET /projects 200 in 1182ms
+ GET /images/synk-1.png 404 in 725ms
+ ⨯ The requested resource isn't a valid image for /images/synk-1.png received null
+ GET /images/synk-1.png 404 in 760ms
+ ⨯ The requested resource isn't a valid image for /images/synk-1.png received null
+ GET /images/synk-1.png 404 in 305ms
+ ⨯ The requested resource isn't a valid image for /images/synk-1.png received null
+ GET /images/synk-1.png 404 in 381ms
+ ⨯ The requested resource isn't a valid image for /images/synk-1.png received null
