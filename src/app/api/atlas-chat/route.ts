@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
@@ -41,6 +42,16 @@ function cosineSimilarity(a: number[], b: number[]) {
     return dotProduct;
 }
 
+// Security: Validate input schema to prevent TypeErrors and DoS attacks
+const chatRequestSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.string(),
+            content: z.string().max(1000, "Le message est trop long"),
+        })
+    ).min(1),
+});
+
 export async function POST(req: Request) {
     try {
         // 0. Rate Limiting
@@ -55,7 +66,19 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const body = await req.json().catch(() => ({}));
+
+        // Security: Input validation
+        const result = chatRequestSchema.safeParse(body);
+        if (!result.success) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "Format de requête invalide ou message trop long.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const { messages } = result.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
