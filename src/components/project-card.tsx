@@ -23,11 +23,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
                     {/* Project Image Preview */}
                     <div className="relative h-48 w-full overflow-hidden border-b border-white/5 bg-[#0D0D0D]">
                         {/* Blurred background to fill space */}
+                        {/* ⚡ Bolt Optimization: Matching sizes prop allows Next.js to use the same image optimization URL for both layers, deduplicating network requests */}
                         <Image
                             src={project.images[0]}
                             alt=""
                             fill
                             className="object-cover blur-xl opacity-20 scale-110"
+                            sizes="(max-width: 768px) 100vw, 33vw"
                         />
                         {/* Main Thumbnail */}
                         <Image
