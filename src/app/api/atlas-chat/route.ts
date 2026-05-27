@@ -1,9 +1,21 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
+
 import path from 'path';
 import fs from 'fs';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
+
+
+const chatSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.string(),
+            content: z.string().max(2000),
+        })
+    ).max(50),
+});
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
 
@@ -55,7 +67,17 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const rawBody = await req.json();
+        const parsed = chatSchema.safeParse(rawBody);
+
+        if (!parsed.success) {
+            return NextResponse.json(
+                { error: "Invalid request payload" },
+                { status: 400 }
+            );
+        }
+
+        const { messages } = parsed.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
