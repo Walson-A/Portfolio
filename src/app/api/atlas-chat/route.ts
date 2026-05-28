@@ -4,8 +4,18 @@ import fs from 'fs';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
+import { z } from 'zod';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+const chatRequestSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.string(),
+            content: z.string().max(2000),
+        })
+    ).min(1),
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +65,17 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const body = await req.json();
+        const parseResult = chatRequestSchema.safeParse(body);
+
+        if (!parseResult.success) {
+            return NextResponse.json(
+                { error: "Format de requête invalide." },
+                { status: 400 }
+            );
+        }
+
+        const { messages } = parseResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
@@ -128,8 +148,7 @@ HISTORIQUE DE CONVERSATION :
 
         const openRouterMessages = [
             { role: 'system', content: systemPrompt },
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            ...messages.map((m: any) => ({ role: m.role, content: m.content }))
+            ...messages.map((m) => ({ role: m.role, content: m.content }))
         ];
 
         // 4. Call OpenRouter with retries
