@@ -1,11 +1,22 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+// 🛡️ Sentinel: Validate incoming chat payloads to prevent DoS via unhandled TypeErrors or massive payloads
+const chatRequestSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.enum(['user', 'assistant', 'system']),
+            content: z.string().min(1, "Message content cannot be empty").max(1000, "Message content is too long"),
+        })
+    ).min(1, "At least one message is required").max(50, "Too many messages in history")
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +66,17 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const body = await req.json();
+        const parseResult = chatRequestSchema.safeParse(body);
+
+        if (!parseResult.success) {
+            return NextResponse.json(
+                { role: 'assistant', content: "Format de message invalide.", timestamp: new Date() },
+                { status: 400 }
+            );
+        }
+
+        const { messages } = parseResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
