@@ -4,8 +4,18 @@ import fs from 'fs';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
+import { z } from 'zod';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+const chatRequestSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.enum(['user', 'assistant', 'system']),
+            content: z.string().min(1, "Message content cannot be empty").max(2000, "Message content is too long")
+        })
+    ).min(1, "At least one message is required")
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +65,17 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const body = await req.json();
+        const validationResult = chatRequestSchema.safeParse(body);
+
+        if (!validationResult.success) {
+            return NextResponse.json(
+                { role: 'assistant', content: "Format de requête invalide.", timestamp: new Date() },
+                { status: 400 }
+            );
+        }
+
+        const { messages } = validationResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
