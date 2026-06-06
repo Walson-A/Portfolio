@@ -73,13 +73,14 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
             {/* Search and Main Controls */}
             <div className="flex flex-col md:flex-row gap-4">
                 <div className="relative flex-grow group">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-[#4FD1C5] transition-colors" size={20} />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-[#4FD1C5] transition-colors" size={20} aria-hidden="true" />
                     <input
                         type="text"
                         placeholder="Rechercher un projet..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="w-full bg-[#111111] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#4FD1C5]/50 focus:bg-[#161616] transition-all"
+                        aria-label="Rechercher un projet"
                     />
                 </div>
 
@@ -92,8 +93,10 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                 ? "bg-[#4FD1C5]/10 border-[#4FD1C5] text-[#4FD1C5]"
                                 : "bg-[#111111] border-white/10 text-gray-400 hover:text-white hover:border-white/20"
                         )}
+                        aria-expanded={isFilterOpen}
+                        aria-controls="project-filters-panel"
                     >
-                        <Filter size={20} />
+                        <Filter size={20} aria-hidden="true" />
                         <span>Filtres {selectedTags.length > 0 && `(${selectedTags.length})`}</span>
                     </button>
 
@@ -102,12 +105,13 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                             value={sortOption}
                             onChange={(e) => setSortOption(e.target.value as SortOption)}
                             className="appearance-none bg-[#111111] border border-white/10 rounded-xl px-6 py-4 pr-12 text-gray-400 hover:text-white hover:border-white/20 focus:outline-none focus:border-[#4FD1C5]/50 transition-all cursor-pointer"
+                            aria-label="Trier les projets"
                         >
                             <option value="featured">À la une</option>
                             <option value="date">Plus récents</option>
                             <option value="name">Alphabétique</option>
                         </select>
-                        <SortDesc className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" size={20} />
+                        <SortDesc className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" size={20} aria-hidden="true" />
                     </div>
                 </div>
             </div>
@@ -116,6 +120,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
             <AnimatePresence>
                 {isFilterOpen && (
                     <motion.div
+                        id="project-filters-panel"
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -129,8 +134,9 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                     <button
                                         onClick={() => setSelectedTags([])}
                                         className="text-xs text-[#4FD1C5] hover:underline flex items-center gap-1"
+                                        aria-label="Effacer tous les filtres"
                                     >
-                                        <X size={12} />
+                                        <X size={12} aria-hidden="true" />
                                         Effacer tout
                                     </button>
                                 )}
@@ -146,6 +152,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                                 ? "bg-[#4FD1C5] border-[#4FD1C5] text-[#0D0D0D] font-bold shadow-[0_0_15px_rgba(79,209,197,0.3)]"
                                                 : "bg-white/5 border-white/5 text-gray-400 hover:bg-white/10 hover:text-white"
                                         )}
+                                        aria-pressed={selectedTags.includes(tag)}
                                     >
                                         {tag}
                                     </button>
