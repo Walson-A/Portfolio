@@ -1,11 +1,20 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+// 🛡️ Sentinel: Validate incoming chat request to prevent DoS (too many/large messages) and TypeErrors.
+const chatSchema = z.object({
+    messages: z.array(z.object({
+        role: z.enum(['user', 'assistant', 'system']),
+        content: z.string().max(2000, "Message trop long.")
+    })).min(1, "Aucun message fourni.").max(50, "Trop de messages dans l'historique.")
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +64,17 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const body = await req.json();
+        const parseResult = chatSchema.safeParse(body);
+
+        if (!parseResult.success) {
+            return NextResponse.json(
+                { error: "Format de requête invalide ou message trop long." },
+                { status: 400 }
+            );
+        }
+
+        const { messages } = parseResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
