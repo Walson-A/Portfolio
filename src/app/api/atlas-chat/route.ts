@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
@@ -55,7 +56,26 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const body = await req.json();
+
+        // 🛡️ Sentinel: Validate input structure and length to prevent DoS and TypeErrors
+        const chatRequestSchema = z.object({
+            messages: z.array(z.object({
+                role: z.enum(['user', 'assistant', 'system']),
+                content: z.string().min(1).max(2000)
+            })).min(1).max(50)
+        });
+
+        const parseResult = chatRequestSchema.safeParse(body);
+        if (!parseResult.success) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "Format de message invalide.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const { messages } = parseResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
