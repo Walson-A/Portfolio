@@ -71,7 +71,7 @@ export function AboutModal({ isOpen, onClose }: AboutModalProps) {
                             {/* Close Button */}
                             <button
                                 onClick={onClose}
-                                className="absolute top-4 right-4 p-2 text-gray-400 hover:text-white transition-colors rounded-full hover:bg-white/5 z-10"
+                                className="absolute top-4 right-4 p-2 text-gray-400 hover:text-white transition-colors rounded-full hover:bg-white/5 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD1C5]"
                                 aria-label="Fermer la carte à propos"
                             >
                                 <X size={20} />
