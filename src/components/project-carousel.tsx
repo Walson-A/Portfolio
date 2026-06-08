@@ -99,14 +99,14 @@ export function ProjectCarousel({ images, video, preload, carouselScale = 1, car
             {/* Navigation Buttons */}
             <button
                 onClick={scrollPrev}
-                className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 text-white backdrop-blur-sm border border-white/10 opacity-0 group-hover:opacity-100 transition-all hover:bg-[#4FD1C5] hover:text-black hover:scale-110"
+                className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 text-white backdrop-blur-sm border border-white/10 opacity-0 group-hover:opacity-100 transition-all hover:bg-[#4FD1C5] hover:text-black hover:scale-110 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD1C5] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 aria-label="Image précédente"
             >
                 <ChevronLeft size={24} />
             </button>
             <button
                 onClick={scrollNext}
-                className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 text-white backdrop-blur-sm border border-white/10 opacity-0 group-hover:opacity-100 transition-all hover:bg-[#4FD1C5] hover:text-black hover:scale-110"
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/50 text-white backdrop-blur-sm border border-white/10 opacity-0 group-hover:opacity-100 transition-all hover:bg-[#4FD1C5] hover:text-black hover:scale-110 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD1C5] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                 aria-label="Image suivante"
             >
                 <ChevronRight size={24} />
@@ -119,7 +119,7 @@ export function ProjectCarousel({ images, video, preload, carouselScale = 1, car
                         key={index}
                         onClick={() => emblaApi?.scrollTo(index)}
                         className={cn(
-                            "w-2 h-2 rounded-full transition-all",
+                            "w-2 h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD1C5] focus-visible:ring-offset-2 focus-visible:ring-offset-black",
                             index === selectedIndex
                                 ? "w-8 bg-[#4FD1C5]"
                                 : "bg-gray-600 hover:bg-gray-400"

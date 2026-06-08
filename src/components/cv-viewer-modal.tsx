@@ -106,7 +106,7 @@ export function CVViewerModal({ isOpen, onClose }: CVViewerModalProps) {
                                 </button>
                                 <button
                                     onClick={onClose}
-                                    className="p-2.5 text-gray-400 hover:text-white transition-all duration-300 rounded-xl hover:bg-white/10 hover:rotate-90"
+                                    className="p-2.5 text-gray-400 hover:text-white transition-all duration-300 rounded-xl hover:bg-white/10 hover:rotate-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4FD1C5]"
                                     aria-label="Fermer le visualiseur de CV"
                                 >
                                     <X size={22} strokeWidth={2.5} />

@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive Component Focus States
+**Learning:** Many custom interactive components (like carousel arrows and modal close buttons) had hover states (`hover:text-white`) but lacked keyboard focus indicators (`focus-visible`). Furthermore, buttons hidden by default (`opacity-0` until `group-hover:opacity-100`) must also include `focus-visible:opacity-100` so they become visible when tabbed to via keyboard.
+**Action:** When creating new custom buttons or interactive elements, always pair `hover` classes with their equivalent `focus-visible` classes (e.g., `focus-visible:ring-2 focus-visible:outline-none`) and ensure opacity changes are triggered by `focus-visible` as well.
