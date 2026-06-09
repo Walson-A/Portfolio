@@ -1,0 +1,3 @@
+## 2024-06-09 - Accessible Project Filters
+**Learning:** In complex interactive filtering components (like `ProjectFilters`), toggle buttons need `aria-expanded` and `aria-controls` referencing an `id` on the expandable panel. Furthermore, tag selection buttons should use `aria-pressed` rather than just visual changes to denote their active state. It is also crucial to add `aria-hidden="true"` to decorative icons inside interactive components to reduce screen reader noise.
+**Action:** When creating toggleable panels and filter tags, always apply `aria-expanded`, `aria-controls`, `id`, and `aria-pressed`. Hide decorative icons with `aria-hidden="true"`.
