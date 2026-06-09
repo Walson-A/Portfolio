@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
+
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
@@ -41,6 +43,15 @@ function cosineSimilarity(a: number[], b: number[]) {
     return dotProduct;
 }
 
+const chatRequestSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.enum(['user', 'assistant', 'system']),
+            content: z.string().min(1).max(2000),
+        })
+    ).min(1).max(50),
+});
+
 export async function POST(req: Request) {
     try {
         // 0. Rate Limiting
@@ -55,9 +66,22 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const rawBody = await req.json();
+
+        // 🛡️ Sentinel: Validate input structure to prevent DoS via large payloads and TypeErrors
+        const parsedBody = chatRequestSchema.safeParse(rawBody);
+        if (!parsedBody.success) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "Format de message invalide.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const { messages } = parsedBody.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
+
 
         // 1. Load Vector Store
         const vectorStore = getVectorStore();
