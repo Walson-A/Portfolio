@@ -77,6 +77,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                     <input
                         type="text"
                         placeholder="Rechercher un projet..."
+                        aria-label="Rechercher un projet"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="w-full bg-[#111111] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#4FD1C5]/50 focus:bg-[#161616] transition-all"
@@ -86,6 +87,8 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                 <div className="flex gap-4">
                     <button
                         onClick={() => setIsFilterOpen(!isFilterOpen)}
+                        aria-expanded={isFilterOpen}
+                        aria-controls="filters-panel"
                         className={cn(
                             "flex items-center gap-2 px-6 py-4 rounded-xl border transition-all font-medium",
                             isFilterOpen || selectedTags.length > 0
@@ -101,6 +104,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                         <select
                             value={sortOption}
                             onChange={(e) => setSortOption(e.target.value as SortOption)}
+                            aria-label="Trier les projets"
                             className="appearance-none bg-[#111111] border border-white/10 rounded-xl px-6 py-4 pr-12 text-gray-400 hover:text-white hover:border-white/20 focus:outline-none focus:border-[#4FD1C5]/50 transition-all cursor-pointer"
                         >
                             <option value="featured">À la une</option>
@@ -122,7 +126,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className="overflow-hidden"
                     >
-                        <div className="bg-[#111111] border border-white/5 rounded-2xl p-6">
+                        <div id="filters-panel" className="bg-[#111111] border border-white/5 rounded-2xl p-6">
                             <div className="flex items-center justify-between mb-4">
                                 <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider">Technologies</h3>
                                 {selectedTags.length > 0 && (
@@ -140,6 +144,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                     <button
                                         key={tag}
                                         onClick={() => toggleTag(tag)}
+                                        aria-pressed={selectedTags.includes(tag)}
                                         className={cn(
                                             "px-4 py-2 rounded-lg text-sm transition-all border",
                                             selectedTags.includes(tag)
