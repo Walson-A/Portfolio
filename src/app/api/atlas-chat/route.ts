@@ -1,9 +1,20 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
+
+// Define request validation schema to prevent DoS attacks and malformed data
+const chatRequestSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.enum(['user', 'assistant', 'system']),
+            content: z.string().min(1, "Message cannot be empty").max(2000, "Message is too long")
+        }).passthrough()
+    ).min(1, "Must contain at least one message").max(50, "Too many messages in history")
+});
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
 
@@ -55,7 +66,26 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (e) {
+            return NextResponse.json(
+                { error: "Invalid JSON format in request body" },
+                { status: 400 }
+            );
+        }
+
+        const validationResult = chatRequestSchema.safeParse(body);
+
+        if (!validationResult.success) {
+            return NextResponse.json(
+                { error: "Invalid request format", details: validationResult.error.issues },
+                { status: 400 }
+            );
+        }
+
+        const { messages } = validationResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
