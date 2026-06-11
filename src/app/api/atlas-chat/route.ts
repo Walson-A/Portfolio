@@ -1,11 +1,22 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+// Input validation schema to prevent DoS and TypeErrors
+const messageSchema = z.object({
+    role: z.string(),
+    content: z.string().max(2000, "Message trop long")
+});
+
+const chatRequestSchema = z.object({
+    messages: z.array(messageSchema).min(1, "Messages requis").max(50, "Trop de messages")
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +66,19 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const body = await req.json();
+
+        // Validation with Zod
+        const result = chatRequestSchema.safeParse(body);
+        if (!result.success) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "Format de message invalide.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const { messages } = result.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
