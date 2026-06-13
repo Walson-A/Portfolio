@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
@@ -55,7 +56,24 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const chatRequestSchema = z.object({
+            messages: z.array(z.object({
+                role: z.enum(['user', 'assistant', 'system']),
+                content: z.string().min(1).max(2000)
+            })).min(1).max(50)
+        });
+
+        const body = await req.json();
+        const parsed = chatRequestSchema.safeParse(body);
+
+        if (!parsed.success) {
+            return NextResponse.json(
+                { error: "Format de requête invalide." },
+                { status: 400 }
+            );
+        }
+
+        const { messages } = parsed.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
