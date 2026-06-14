@@ -76,6 +76,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-[#4FD1C5] transition-colors" size={20} />
                     <input
                         type="text"
+                        aria-label="Rechercher un projet"
                         placeholder="Rechercher un projet..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
@@ -86,6 +87,8 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                 <div className="flex gap-4">
                     <button
                         onClick={() => setIsFilterOpen(!isFilterOpen)}
+                        aria-expanded={isFilterOpen}
+                        aria-controls="filters-panel"
                         className={cn(
                             "flex items-center gap-2 px-6 py-4 rounded-xl border transition-all font-medium",
                             isFilterOpen || selectedTags.length > 0
@@ -101,6 +104,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                         <select
                             value={sortOption}
                             onChange={(e) => setSortOption(e.target.value as SortOption)}
+                            aria-label="Trier les projets"
                             className="appearance-none bg-[#111111] border border-white/10 rounded-xl px-6 py-4 pr-12 text-gray-400 hover:text-white hover:border-white/20 focus:outline-none focus:border-[#4FD1C5]/50 transition-all cursor-pointer"
                         >
                             <option value="featured">À la une</option>
@@ -116,6 +120,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
             <AnimatePresence>
                 {isFilterOpen && (
                     <motion.div
+                        id="filters-panel"
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -128,6 +133,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                 {selectedTags.length > 0 && (
                                     <button
                                         onClick={() => setSelectedTags([])}
+                                        aria-label="Effacer tous les filtres"
                                         className="text-xs text-[#4FD1C5] hover:underline flex items-center gap-1"
                                     >
                                         <X size={12} />
@@ -140,6 +146,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                     <button
                                         key={tag}
                                         onClick={() => toggleTag(tag)}
+                                        aria-pressed={selectedTags.includes(tag)}
                                         className={cn(
                                             "px-4 py-2 rounded-lg text-sm transition-all border",
                                             selectedTags.includes(tag)
