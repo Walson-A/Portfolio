@@ -1,11 +1,19 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+const chatSchema = z.object({
+    messages: z.array(z.object({
+        role: z.enum(['user', 'assistant']),
+        content: z.string().min(1, "Message content is required").max(2000, "Message is too long"),
+    })).min(1, "At least one message is required").max(100, "Too many messages"),
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +63,21 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        const body = await req.json();
+
+        // 0.1 Input Validation
+        // Sentinel: Prevent DoS & Type Confusion by validating JSON payload structure and length
+        const validationResult = chatSchema.safeParse(body);
+
+        if (!validationResult.success) {
+             return NextResponse.json({
+                 role: 'assistant',
+                 content: "Une erreur s'est produite lors de la validation de votre message.",
+                 timestamp: new Date()
+             }, { status: 400 });
+        }
+
+        const { messages } = validationResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
