@@ -1,0 +1,4 @@
+
+## 2024-05-24 - Project Filters ARIA Attributes
+**Learning:** The project filters component (`src/components/project-filters.tsx`) had missing semantic ARIA attributes. Icons were missing `aria-hidden="true"`, inputs and selects missed `aria-label`, and the complex filter UI missed state communication like `aria-expanded`, `aria-controls`, and `aria-pressed`. Playwright strict mode was triggered when selecting elements by name without `exact=True` since "React" is a substring of "React Native".
+**Action:** When creating complex filter panels, ensure all icons are hidden, inputs/selects have labels, and state toggle buttons use `aria-expanded`/`aria-controls` for panels and `aria-pressed` for tags. In playwright tests, always use `exact=True` when querying by text that might be a substring of another element.
