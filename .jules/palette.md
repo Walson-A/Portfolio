@@ -1,0 +1,3 @@
+## 2024-06-18 - ARIA patterns in Project Filters
+**Learning:** Native `aria-pressed`, `aria-expanded`, and `aria-controls` bindings to interactive UI elements like the tag toggles and expandable panels are required to ensure the screen reader effectively communicates the exact state. Using `aria-label` is needed for clear contextual descriptions of otherwise unlabeled elements like generic selects and icon buttons.
+**Action:** When creating custom expandable panels or tag filters, always add these 3 attributes (`aria-expanded`, `aria-controls` with its matching `id`, and `aria-pressed`) to link state visually to standard ARIA specifications.
