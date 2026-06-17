@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
@@ -55,7 +56,31 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (error) {
+            console.error('Invalid JSON received in atlas-chat API:', error);
+            return NextResponse.json({ error: 'Invalid JSON request format' }, { status: 400 });
+        }
+
+        const chatRequestSchema = z.object({
+            messages: z.array(
+                z.object({
+                    role: z.enum(['user', 'assistant', 'system']),
+                    content: z.string().min(1, "Message content cannot be empty").max(2000, "Message is too long")
+                })
+            ).min(1, "Messages array must contain at least one message").max(50, "Too many messages in conversation history")
+        });
+
+        const validationResult = chatRequestSchema.safeParse(body);
+
+        if (!validationResult.success) {
+            console.warn('Invalid chat request payload:', validationResult.error.issues);
+            return NextResponse.json({ error: 'Invalid request payload format or content too large' }, { status: 400 });
+        }
+
+        const { messages } = validationResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
