@@ -2,10 +2,22 @@ import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
 
+import { z } from 'zod';
+
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+// 🛡️ Sentinel: Secure input validation schema to prevent large payloads and TypeErrors
+const chatSchema = z.object({
+    messages: z.array(z.object({
+        id: z.string().optional(),
+        role: z.enum(['user', 'assistant', 'system']),
+        content: z.string().max(5000),
+        timestamp: z.union([z.string(), z.date()]).optional()
+    })).min(1).max(50) // prevent massive conversation histories
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +67,21 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            // 🛡️ Sentinel: Safely parse JSON to prevent internal server errors
+            body = await req.json();
+        } catch (e) {
+            return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+        }
+
+        // 🛡️ Sentinel: Validate structure to prevent TypeErrors and enforce length limits
+        const parseResult = chatSchema.safeParse(body);
+        if (!parseResult.success) {
+            return NextResponse.json({ error: "Invalid message format" }, { status: 400 });
+        }
+
+        const { messages } = parseResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
