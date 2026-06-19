@@ -34,7 +34,13 @@ export async function POST(req: Request) {
             );
         }
 
-        const body = await req.json();
+        let body;
+        try {
+            // 🛡️ Sentinel: Safely parse JSON to prevent internal server errors
+            body = await req.json();
+        } catch (e) {
+            return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+        }
 
         // 2. Validation with Zod
         const result = contactSchema.safeParse(body);
