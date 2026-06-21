@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
@@ -55,7 +56,36 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        // 🛡️ Sentinel: Validate JSON input to prevent DoS and parsing crashes
+        let body;
+        try {
+            body = await req.json();
+        } catch (error) {
+            return NextResponse.json(
+                { role: 'assistant', content: "Format de requête invalide.", timestamp: new Date() },
+                { status: 400 }
+            );
+        }
+
+        // 🛡️ Sentinel: Enforce structure and length limits on input
+        const chatSchema = z.object({
+            messages: z.array(
+                z.object({
+                    role: z.enum(['user', 'assistant', 'system']),
+                    content: z.string().min(1).max(2000, "Le message est trop long.")
+                })
+            ).min(1, "La conversation ne peut pas être vide.").max(50, "Trop de messages dans la conversation.")
+        });
+
+        const parseResult = chatSchema.safeParse(body);
+        if (!parseResult.success) {
+            return NextResponse.json(
+                { role: 'assistant', content: parseResult.error.issues[0]?.message || "Données invalides.", timestamp: new Date() },
+                { status: 400 }
+            );
+        }
+
+        const { messages } = parseResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
