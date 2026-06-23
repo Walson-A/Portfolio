@@ -1,11 +1,22 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+// Validation schema for incoming chat requests
+const chatRequestSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.enum(['user', 'assistant', 'system']),
+            content: z.string().min(1, "Le message ne peut pas être vide").max(1000, "Le message est trop long"),
+        })
+    ).min(1, "L'historique des messages ne peut pas être vide").max(20, "Trop de messages dans l'historique"),
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +66,27 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (e) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "Format de requête invalide.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const validationResult = chatRequestSchema.safeParse(body);
+        if (!validationResult.success) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: validationResult.error.issues[0]?.message || "Requête invalide.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const { messages } = validationResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
