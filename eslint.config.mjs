@@ -1,5 +1,5 @@
 export default [
   {
-    ignores: ["src/data/vector-store.json"]
+    ignores: [".next/**", "src/data/vector-store.json"]
   }
 ];
