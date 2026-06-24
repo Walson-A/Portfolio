@@ -77,6 +77,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                     <input
                         type="text"
                         placeholder="Rechercher un projet..."
+                        aria-label="Rechercher un projet"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="w-full bg-[#111111] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#4FD1C5]/50 focus:bg-[#161616] transition-all"
@@ -86,6 +87,8 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                 <div className="flex gap-4">
                     <button
                         onClick={() => setIsFilterOpen(!isFilterOpen)}
+                        aria-expanded={isFilterOpen}
+                        aria-controls="filter-panel"
                         className={cn(
                             "flex items-center gap-2 px-6 py-4 rounded-xl border transition-all font-medium",
                             isFilterOpen || selectedTags.length > 0
@@ -116,6 +119,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
             <AnimatePresence>
                 {isFilterOpen && (
                     <motion.div
+                        id="filter-panel"
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -140,6 +144,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                     <button
                                         key={tag}
                                         onClick={() => toggleTag(tag)}
+                                        aria-pressed={selectedTags.includes(tag)}
                                         className={cn(
                                             "px-4 py-2 rounded-lg text-sm transition-all border",
                                             selectedTags.includes(tag)
