@@ -6,6 +6,24 @@ import { X, Send, Bot, User, Loader2, Sparkles, Zap } from "lucide-react"
 import { cn } from "@/lib/utils"
 import ReactMarkdown from "react-markdown"
 
+// ⚡ Bolt Optimization:
+// Hoisted ReactMarkdown components to prevent unmount/remount cycles on every re-render.
+// This improves performance when rendering multiple chat messages.
+const markdownComponents = {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    strong: ({ node, ...props }: any) => <span className="font-bold text-[#4FD1C5]" {...props} />,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    a: ({ node, ...props }: any) => <a className="text-[#4FD1C5] underline hover:text-white" target="_blank" rel="noopener noreferrer" {...props} />,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    ul: ({ node, ...props }: any) => <ul className="list-disc pl-4 space-y-1 mt-2" {...props} />,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    ol: ({ node, ...props }: any) => <ol className="list-decimal pl-4 space-y-1 mt-2" {...props} />,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    li: ({ node, ...props }: any) => <li className="marker:text-[#4FD1C5]" {...props} />,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    p: ({ node, ...props }: any) => <p className="mb-2 last:mb-0" {...props} />
+}
+
 interface Message {
     id: string
     role: "user" | "assistant"
@@ -265,22 +283,7 @@ export function AtlasChat() {
                                             )}
                                         >
                                             {msg.role === "assistant" ? (
-                                                <ReactMarkdown
-                                                    components={{
-                                                        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                                                        strong: ({ node, ...props }) => <span className="font-bold text-[#4FD1C5]" {...props} />,
-                                                        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                                                        a: ({ node, ...props }) => <a className="text-[#4FD1C5] underline hover:text-white" target="_blank" rel="noopener noreferrer" {...props} />,
-                                                        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                                                        ul: ({ node, ...props }) => <ul className="list-disc pl-4 space-y-1 mt-2" {...props} />,
-                                                        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                                                        ol: ({ node, ...props }) => <ol className="list-decimal pl-4 space-y-1 mt-2" {...props} />,
-                                                        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                                                        li: ({ node, ...props }) => <li className="marker:text-[#4FD1C5]" {...props} />,
-                                                        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                                                        p: ({ node, ...props }) => <p className="mb-2 last:mb-0" {...props} />
-                                                    }}
-                                                >
+                                                <ReactMarkdown components={markdownComponents}>
                                                     {msg.content}
                                                 </ReactMarkdown>
                                             ) : (
