@@ -1,0 +1,3 @@
+## 2024-06-24 - Semantic ARIA States for Interactive UI Components
+**Learning:** For interactive UI components built with Radix UI, Framer Motion, or custom React state, it is critical to use native semantic ARIA states. Screen readers do not inherently understand visual changes like an expanding `<motion.div>` or a custom styled toggle tag button without explicit ARIA attributes.
+**Action:** Always ensure toggleable panels use `aria-expanded` on the trigger and `aria-controls` referencing the panel's `id`. For custom toggleable tag buttons, explicitly use `aria-pressed={boolean}` to announce the pressed state to assistive technologies.
