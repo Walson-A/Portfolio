@@ -1,9 +1,20 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
+
+const chatMessageSchema = z.object({
+    role: z.enum(['user', 'assistant', 'system']),
+    content: z.string().max(2000, "Le message est trop long"),
+    timestamp: z.string().optional(),
+});
+
+const chatRequestSchema = z.object({
+    messages: z.array(chatMessageSchema).min(1).max(50, "Trop de messages dans la requête"),
+});
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
 
@@ -55,7 +66,27 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (error) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "La requête contient des données mal formatées.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const result = chatRequestSchema.safeParse(body);
+        if (!result.success) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "Le format des messages n'est pas valide.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const { messages } = result.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
