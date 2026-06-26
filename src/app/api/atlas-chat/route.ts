@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
@@ -55,7 +56,26 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (error) {
+            return NextResponse.json({ error: "Invalid JSON format" }, { status: 400 });
+        }
+
+        const chatSchema = z.object({
+            messages: z.array(z.object({
+                role: z.string(),
+                content: z.string().max(4000)
+            })).min(1).max(50)
+        });
+
+        const validationResult = chatSchema.safeParse(body);
+        if (!validationResult.success) {
+            return NextResponse.json({ error: "Invalid payload format" }, { status: 400 });
+        }
+
+        const { messages } = validationResult.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
