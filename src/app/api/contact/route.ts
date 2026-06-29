@@ -34,7 +34,16 @@ export async function POST(req: Request) {
             );
         }
 
-        const body = await req.json();
+        let body;
+        try {
+            // 🛡️ Sentinel: Catch malformed JSON to prevent server crashes
+            body = await req.json();
+        } catch (error) {
+             return NextResponse.json(
+                { error: "Format de requête invalide." },
+                { status: 400 }
+            );
+        }
 
         // 2. Validation with Zod
         const result = contactSchema.safeParse(body);
