@@ -1,11 +1,21 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
+
+const messageSchema = z.object({
+    role: z.enum(['user', 'assistant', 'system', 'data']),
+    content: z.string().max(2000, "Le message est trop long"),
+});
+
+const chatRequestSchema = z.object({
+    messages: z.array(messageSchema).min(1).max(50, "Trop de messages dans la conversation"),
+});
 
 // Define types for vector store items
 interface VectorItem {
@@ -55,7 +65,19 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (e) {
+            return NextResponse.json({ error: "Format JSON invalide" }, { status: 400 });
+        }
+
+        const result = chatRequestSchema.safeParse(body);
+        if (!result.success) {
+            return NextResponse.json({ error: result.error.issues[0].message }, { status: 400 });
+        }
+
+        const { messages } = result.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
