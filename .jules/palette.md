@@ -1,0 +1,3 @@
+## 2024-05-18 - ARIA attributes for Custom Filter Patterns
+**Learning:** When building custom interactive components like project filters (toggleable panels, custom tag buttons, search inputs without visible labels), standard HTML semantics are lost. Screen readers cannot infer that a `button` opens a panel or that a `div` is the panel itself unless explicitly linked.
+**Action:** Always pair `aria-expanded` on the toggle button with `aria-controls` pointing to the `id` of the collapsible panel. Use `aria-pressed` for custom toggleable tag buttons. Add `aria-label` to inputs lacking visual labels and `aria-hidden="true"` to decorative icons (like Lucide React icons) to prevent redundant screen reader announcements.
