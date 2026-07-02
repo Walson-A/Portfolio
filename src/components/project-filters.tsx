@@ -80,6 +80,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="w-full bg-[#111111] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#4FD1C5]/50 focus:bg-[#161616] transition-all"
+                        aria-label="Rechercher un projet"
                     />
                 </div>
 
@@ -92,6 +93,8 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                 ? "bg-[#4FD1C5]/10 border-[#4FD1C5] text-[#4FD1C5]"
                                 : "bg-[#111111] border-white/10 text-gray-400 hover:text-white hover:border-white/20"
                         )}
+                        aria-expanded={isFilterOpen}
+                        aria-controls="filters-panel"
                     >
                         <Filter size={20} />
                         <span>Filtres {selectedTags.length > 0 && `(${selectedTags.length})`}</span>
@@ -102,6 +105,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                             value={sortOption}
                             onChange={(e) => setSortOption(e.target.value as SortOption)}
                             className="appearance-none bg-[#111111] border border-white/10 rounded-xl px-6 py-4 pr-12 text-gray-400 hover:text-white hover:border-white/20 focus:outline-none focus:border-[#4FD1C5]/50 transition-all cursor-pointer"
+                            aria-label="Trier les projets"
                         >
                             <option value="featured">À la une</option>
                             <option value="date">Plus récents</option>
@@ -121,6 +125,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className="overflow-hidden"
+                        id="filters-panel"
                     >
                         <div className="bg-[#111111] border border-white/5 rounded-2xl p-6">
                             <div className="flex items-center justify-between mb-4">
@@ -146,6 +151,7 @@ export function ProjectFilters({ projects, onFilterChange }: ProjectFiltersProps
                                                 ? "bg-[#4FD1C5] border-[#4FD1C5] text-[#0D0D0D] font-bold shadow-[0_0_15px_rgba(79,209,197,0.3)]"
                                                 : "bg-white/5 border-white/5 text-gray-400 hover:bg-white/10 hover:text-white"
                                         )}
+                                        aria-pressed={selectedTags.includes(tag)}
                                     >
                                         {tag}
                                     </button>
