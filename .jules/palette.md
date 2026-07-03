@@ -1,0 +1,3 @@
+## 2024-07-04 - Missing Semantic ARIA States on Custom Interactive Elements
+**Learning:** Custom interactive elements like filter panels, collapsible sections, and tag buttons in this application frequently lack semantic ARIA attributes (`aria-expanded`, `aria-controls`, `aria-pressed`, `aria-hidden` on decorative icons). This creates a poor experience for screen reader users who cannot determine the state or purpose of these controls.
+**Action:** When creating or updating custom interactive components (toggles, tags, dropdowns), always ensure the correct ARIA attributes are applied to convey their current state and relationships, and explicitly hide purely decorative SVG icons from accessibility trees using `aria-hidden="true"`.
