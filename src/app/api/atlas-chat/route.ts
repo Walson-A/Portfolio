@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
 import { getEmbedding } from '@/lib/embeddings';
@@ -41,6 +42,15 @@ function cosineSimilarity(a: number[], b: number[]) {
     return dotProduct;
 }
 
+const chatSchema = z.object({
+    messages: z.array(
+        z.object({
+            role: z.enum(['user', 'assistant', 'system']),
+            content: z.string().min(1).max(2000)
+        })
+    ).min(1).max(50)
+});
+
 export async function POST(req: Request) {
     try {
         // 0. Rate Limiting
@@ -55,7 +65,19 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (e) {
+            return NextResponse.json({ error: 'Invalid JSON format' }, { status: 400 });
+        }
+
+        const result = chatSchema.safeParse(body);
+        if (!result.success) {
+            return NextResponse.json({ error: 'Invalid message format or content length exceeded' }, { status: 400 });
+        }
+
+        const { messages } = result.data;
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
@@ -128,8 +150,7 @@ HISTORIQUE DE CONVERSATION :
 
         const openRouterMessages = [
             { role: 'system', content: systemPrompt },
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            ...messages.map((m: any) => ({ role: m.role, content: m.content }))
+            ...messages.map((m) => ({ role: m.role, content: m.content }))
         ];
 
         // 4. Call OpenRouter with retries
