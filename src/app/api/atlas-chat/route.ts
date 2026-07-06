@@ -1,9 +1,22 @@
 import { NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 
 import { rateLimit } from '@/lib/rate-limit';
+
 import { getEmbedding } from '@/lib/embeddings';
+
+const messageSchema = z.object({
+    id: z.string(),
+    role: z.enum(["user", "assistant"]),
+    content: z.string().max(500, "Le message est trop long"),
+    timestamp: z.union([z.string(), z.date()]).optional()
+});
+
+const chatSchema = z.object({
+    messages: z.array(messageSchema).max(50, "Trop de messages dans la conversation")
+});
 
 const VECTOR_STORE_PATH = path.join(process.cwd(), 'src', 'data', 'vector-store.json');
 
@@ -55,7 +68,35 @@ export async function POST(req: Request) {
             }, { status: 429 });
         }
 
-        const { messages } = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (e) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "Requête invalide.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const parseResult = chatSchema.safeParse(body);
+        if (!parseResult.success) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: parseResult.error.issues[0].message,
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
+        const { messages } = parseResult.data;
+        if (!messages || messages.length === 0) {
+            return NextResponse.json({
+                role: 'assistant',
+                content: "Aucun message reçu.",
+                timestamp: new Date()
+            }, { status: 400 });
+        }
+
         const lastMessage = messages[messages.length - 1];
         const userQuery = lastMessage.content;
 
