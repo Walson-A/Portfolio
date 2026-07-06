@@ -34,7 +34,15 @@ export async function POST(req: Request) {
             );
         }
 
-        const body = await req.json();
+        let body;
+        try {
+            body = await req.json();
+        } catch (e) {
+            return NextResponse.json(
+                { error: "Requête invalide." },
+                { status: 400 }
+            );
+        }
 
         // 2. Validation with Zod
         const result = contactSchema.safeParse(body);
